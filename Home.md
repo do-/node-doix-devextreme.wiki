@@ -6,3 +6,20 @@ As of this writing, it contains only a basic a translator of [AJAX requests](htt
 ```
 npm install doix-devextreme
 ```
+
+# Initialization
+`doix-devextreme` is a plug in for database clients, such as [DbClientPg](https://github.com/do-/node-doix-db-postgresql/wiki/DbClientPg). It can be attached to any database connection pool by calling the `plugInto` method:
+
+```js
+const {DbPoolPg}   = require ('doix-db-postgresql')
+const dx = require ('doix-devextreme')
+
+const db = new DbPoolPg ({
+  db: conf.db,
+  logger: createLogger (conf, 'db'),
+})
+
+dx.plugInto (db)
+```
+
+After that, each `db` instance injected into a [Job](https://github.com/do-/node-doix/wiki/Job) will have the `dxQuery` method described in the next section.
